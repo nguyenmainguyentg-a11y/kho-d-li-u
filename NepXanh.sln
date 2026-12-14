@@ -1,0 +1,23 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NepXanh", "NepXanh\NepXanh.csproj", "{9FD423BD-A3AC-42D2-8F52-BF0561CE6455}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Cài đặt", "Cài đặt", "{A4DD3ABE-214F-4021-9B92-7C8190DA6455}"
+	ProjectSection(SolutionItems) = preProject
+		Database\2311556455.sql = Database\2311556455.sql
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9FD423BD-A3AC-42D2-8F52-BF0561CE6455}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9FD423BD-A3AC-42D2-8F52-BF0561CE6455}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9FD423BD-A3AC-42D2-8F52-BF0561CE6455}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9FD423BD-A3AC-42D2-8F52-BF0561CE6455}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
