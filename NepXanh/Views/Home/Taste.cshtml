@@ -1,0 +1,26 @@
+@model List<Drink>
+@{
+  ViewBag.Title="Sổ tay vị trà";
+  var names=new[]{"Matcha","Trà rang","Gạo & sữa"};
+  var tags=new[]{"Vị lá, chát nhẹ","Hương ấm, vị đậm","Thơm hạt, béo dịu"};
+  var teas=new[]{"Matcha giữ rõ hương lá khi đi cùng sữa. Thử bản nguyên vị nếu thích chút chát. Đậu đỏ hợp với người thích vị bùi, còn nhài cho hương hoa nhẹ.","Nếu bạn thường uống trà đậm, hãy bắt đầu với hojicha. Ô long rang để lại hậu vị thanh hơn, còn kem muối làm nổi vị ngọt của sữa.","Thích mùi cơm mới, bạn có thể chọn trà sữa gạo nếp. Gạo lứt có hương hạt rõ hơn. Nếu muốn một ly không sữa, thử trà gạo lứt."};
+  var pick=new[]{1,7,15};
+}
+<section class="wrap section notebook">
+  <h1>Sổ tay vị trà</h1>
+  <p>Chọn hương bạn muốn thử, rồi xem những ly gần với gu của mình.</p>
+  <nav class="jump" aria-label="Hương vị">@for(int i=0;i<3;i++){ <a class="under" href="#vi-@(i+1)">@names[i]</a> }</nav>
+  @for(int i=0;i<3;i++){
+    var group=i+1;
+    var chosen=Model.FirstOrDefault(x=>x.Id==pick[i]);
+    <article class="note" id="vi-@group">
+      <div class="note-name"><span class="label">@group.ToString("00")</span><h2>@names[i]</h2></div>
+      @if(chosen!=null){<a href="@Url.Action("Details", new { id=chosen.Id })"><img src="/Content/images/@chosen.Photo" alt="@chosen.Name" /></a>}
+      <div><h3>@tags[i]</h3><p>@teas[i]</p>
+        @if(chosen!=null){<a class="under arrow" href="@Url.Action("Details",new{id=chosen.Id})">@chosen.Name</a>}
+        <a class="btn" href="@Url.Action("Menu",new {taste=group})">Xem nhóm @names[i]</a>
+      </div>
+    </article>
+  }
+  <h2>Chọn cỡ nào?</h2><p>Cỡ M là giá đầu tiên trên thực đơn. Nếu muốn uống lâu hơn, cỡ L thêm 7.000 đ mỗi ly. Bạn có thể đặt cả hai cỡ của cùng một món.</p>
+</section>

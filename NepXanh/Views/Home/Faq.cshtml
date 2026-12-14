@@ -1,0 +1,7 @@
+@{ViewBag.Title="Hỏi đáp";}
+<section class="wrap narrow section"><h1>Hỏi đáp</h1>
+<details><summary>Chưa biết chọn loại trà nào?</summary><p>Ghé <a href="@Url.Action("Taste")">Sổ tay vị trà</a> để so vị lá, vị rang và vị gạo. Bấm tên nhóm để xem các món cùng vị.</p></details>
+@Html.Partial("_Questions")
+<details><summary>Tôi muốn đổi cỡ của một ly đã thêm thì sao?</summary><p>Trong giỏ, chọn Gỡ món ở dòng cần đổi. Mở lại món trong thực đơn, chọn cỡ mới rồi thêm lại. Hai cỡ M và L luôn được tính riêng.</p></details>
+<details><summary>Bấm xác nhận có trừ tiền không?</summary><p>Đây là thanh toán mô phỏng. Chọn Thanh toán để xem lại giỏ, sau đó bấm Xác nhận thanh toán để lưu đơn và xem hóa đơn. Không có giao dịch ngân hàng.</p></details>
+<a class="btn arrow" href="@Url.Action("Menu")">Xem thực đơn</a></section>

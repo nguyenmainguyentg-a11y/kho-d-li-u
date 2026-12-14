@@ -1,0 +1,30 @@
+@{ ViewBag.Title = "Tiệm trà sữa"; }
+<section class="hero">
+  <img src="@Url.Content("~/Content/images/bia.jpg")" alt="Hai ly trà sữa matcha và trà rang trên khay" fetchpriority="high" />
+  <div>
+    <p class="label">Tiệm trà sữa Nếp Xanh</p>
+    <h1>Lá trà xanh,<br />hạt gạo rang.</h1>
+    <p>Ở Nếp Xanh, một ly trà sữa có thể thơm mùi lá mới, cũng có thể bùi như hạt gạo vừa rang. Bạn thích vị nào hơn?</p>
+    <a class="btn arrow" href="@Url.Action("About")">Về Nếp Xanh</a>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap split">
+    <h2>Từ màu lá đến hương rang</h2>
+    <div><p>Matcha hơi chát ở ngụm đầu. Hojicha có mùi rang ấm, còn gạo làm vị sữa dịu hơn. Mở sổ tay để tìm một ly hợp gu hôm nay.</p>
+    <a class="under arrow" href="@Url.Action("Taste")">Sổ tay vị trà</a></div>
+  </div>
+</section>
+<section class="wrap flavor">
+  <a href="@Url.Action("Menu",new {taste=1})"><img src="/Content/images/bot.jpg" alt="Chổi tre đánh matcha" loading="lazy" /><h3 class="arrow">Matcha</h3></a>
+  <a href="@Url.Action("Menu",new {taste=2})"><img src="/Content/images/rang.jpg" alt="Lá trà khô" loading="lazy" /><h3 class="arrow">Trà rang</h3></a>
+  <a href="@Url.Action("Menu",new {taste=3})"><img src="/Content/images/gao.jpg" alt="Gạo lứt và gạo trắng" loading="lazy" /><h3 class="arrow">Gạo &amp; sữa</h3></a>
+</section>
+<section class="wrap story">
+    <img src="/Content/images/pha.jpg" alt="Pha trà tại quầy" loading="lazy" />
+    <div><p class="label">Bên quầy trà</p><h2>Một chiếc chổi tre</h2>
+    <p>Chổi tre được đưa nhanh qua lại để bột matcha hòa đều với nước ấm. Khi lớp bọt nhỏ nổi lên, trà đã sẵn sàng để rót vào sữa lạnh.</p>
+    <a class="under arrow" href="@Url.Action("Menu")">Khám phá thực đơn</a></div>
+</section>
+<section class="wrap split section"><h2>Ghé Nếp lần đầu?</h2><div>@Html.Partial("_Questions")
+  <a class="under arrow" href="@Url.Action("Faq")">Xem thêm câu hỏi</a></div></section>

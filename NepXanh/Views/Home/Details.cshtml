@@ -1,0 +1,32 @@
+@model Drink
+@{ViewBag.Title=Model.Name;}
+<section class="wrap section item">
+  <a class="under" href="@Url.Action("Menu",new{taste=Model.TasteId})">← @Model.Taste.Name</a>
+  <div class="product-detail">
+    <img class="detail-photo" src="/Content/images/@Model.Photo" alt="@Model.Name" />
+    <div>
+      <h1>@Model.Name</h1>
+      <p>@Model.Description</p>
+      <form id="add" class="cart-action" method="post" action="@Url.Action("Add","Cart")" data-price="@Model.Price">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <fieldset><legend>Chọn cỡ ly</legend>
+          <div class="sizes">
+          @foreach(var s in (List<CupSize>)ViewBag.Sizes){
+            <label><input type="radio" name="sizeCode" value="@s.Code" data-price="@s.Surcharge" checked="@(s.Code=="M")" required /> @s.Code <strong class="price">@Display.Money(Model.Price+s.Surcharge)</strong></label>
+          }</div>
+        </fieldset>
+        <div class="line quantity">
+          <label for="quantity">Số ly</label>
+          <div class="step"><button type="button" data-step="-1" aria-label="Giảm một ly">−</button>
+            <input id="quantity" name="quantity" type="number" min="1" max="99" value="1" required />
+            <button type="button" data-step="1" aria-label="Thêm một ly">+</button>
+          </div>
+        </div>
+        <div class="line total">Tổng tiền <output id="amount">@Display.Money(Model.Price)</output></div>
+        <button class="btn wide" type="submit">Thêm vào giỏ</button>
+      </form>
+      <a class="under centered" href="/Cart">Xem giỏ hàng</a>
+    </div>
+  </div>
+</section>
